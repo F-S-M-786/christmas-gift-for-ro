@@ -63,3 +63,16 @@
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:600px){.house-world{height:340px}.outdoor-tree{left:-3%;scale:.8;transform-origin:bottom}.hanging-bulb:nth-child(3n),.hanging-bulb:nth-child(2n){display:none}.santa img{height:190px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}#snow{display:none}}
+
+/* ===== Real photo backgrounds ===== */
+.opening,.final-scene{background:linear-gradient(#0306104d,#030610b3),url("https://images.unsplash.com/photo-1765911551844-4fc4c7995421?fm=jpg&q=70&w=2000&auto=format&fit=crop") center/cover}
+.tree-scene{background:linear-gradient(#030610a6,#03061026 55%,#03061080),url("https://images.unsplash.com/photo-1765242099670-97928c5886f5?fm=jpg&q=70&w=2000&auto=format&fit=crop") center bottom/cover}
+.room-scene{background:linear-gradient(#0a050799,#0a050733 55%,#0a0507a6),url("https://images.unsplash.com/photo-1631979263506-dc90d02c5558?fm=jpg&q=70&w=2000&auto=format&fit=crop") center/cover}
+.santa-scene{background:linear-gradient(#03061080,#03061059),url("https://images.unsplash.com/photo-1765242099670-97928c5886f5?fm=jpg&q=70&w=2000&auto=format&fit=crop") center/cover}
+.opening::after,.house-world::before,.house-windows,.house-wreath,.outdoor-tree,.hall-bottom{display:none}
+.house-world{background:none}
+.living-room{background:none;border:0;box-shadow:none}
+.living-room::after{display:none}
+.santa-stage{border-bottom:0}
+.scene h1,.scene h2,.scene p{text-shadow:0 2px 12px #000}
+.envelope{left:50%;translate:-50% 0}
