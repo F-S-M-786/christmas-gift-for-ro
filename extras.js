@@ -58,3 +58,24 @@
   const fallback = () => img.replaceWith("🎅");
   if (img.complete && !img.naturalWidth) fallback(); else img.addEventListener("error", fallback);
 })();
+
+/* One click on, one click off */
+musicToggle.textContent = "♫ Play music";
+
+document.addEventListener("click", event => {
+  if (!event.target.closest("#musicToggle")) return;
+  event.stopPropagation(); // skip the old button code
+
+  musicEnabled = currentAudio.paused;
+  if (musicEnabled) {
+    currentAudio.play().then(updateMusicButton);
+  } else {
+    currentAudio.pause();
+    updateMusicButton();
+  }
+}, true);
+
+christmasMusic.addEventListener("playing", () => {
+  christmasMusic.volume = 0.7;
+  updateMusicButton();
+});
