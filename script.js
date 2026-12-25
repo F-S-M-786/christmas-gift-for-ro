@@ -1,4 +1,9 @@
 
+/* =========================================
+   MERRY CHRISTMAS, RO ❤️
+   Complete interactive website controller
+========================================= */
+
 const scenes = document.querySelectorAll(".scene");
 const modals = document.querySelectorAll(".modal");
 
@@ -6,57 +11,141 @@ const christmasMusic = document.getElementById("christmasMusic");
 const specialSong = document.getElementById("specialSong");
 const musicToggle = document.getElementById("musicToggle");
 
-let currentAudio = null;
+const santa = document.getElementById("santa");
+const giftButton = document.getElementById("giftButton");
+
+let currentAudio = christmasMusic;
 let musicEnabled = true;
+let santaTimer = null;
+let santaStarted = false;
+
+
+/* =========================================
+   SCENE NAVIGATION
+========================================= */
 
 function showScene(sceneId) {
-  modals.forEach(modal => modal.classList.remove("show"));
 
-  scenes.forEach(scene => scene.classList.remove("active"));
+  // Close all open popups
+  modals.forEach(modal => {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+  });
 
+  // Hide all scenes
+  scenes.forEach(scene => {
+    scene.classList.remove("active");
+  });
+
+  // Display requested scene
   const nextScene = document.getElementById(sceneId);
 
   if (nextScene) {
     nextScene.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  // Start Santa's entrance when his scene appears
+  if (sceneId === "santaScene") {
+    startSanta();
   }
 }
 
+
+/* =========================================
+   MODAL CONTROLS
+========================================= */
+
 function openModal(modalId) {
+
   const modal = document.getElementById(modalId);
-  if (modal) modal.classList.add("show");
+
+  if (!modal) return;
+
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
 }
 
 function closeModal(modalId) {
+
   const modal = document.getElementById(modalId);
-  if (modal) modal.classList.remove("show");
+
+  if (!modal) return;
+
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
 }
 
-// Start the Christmas music after the first click.
-document.getElementById("startButton").addEventListener("click", async () => {
-  showScene("treeScene");
+
+/* =========================================
+   BACKGROUND CHRISTMAS MUSIC
+========================================= */
+
+function updateMusicButton() {
+
+  if (!musicEnabled) {
+    musicToggle.textContent = "♫ Music: Off";
+  }
+
+  else if (currentAudio && !currentAudio.paused) {
+    musicToggle.textContent = "♫ Music: On";
+  }
+
+  else {
+    musicToggle.textContent = "♫ Play music";
+  }
+}
+
+async function playChristmasMusic() {
+
+  if (!musicEnabled) return;
 
   currentAudio = christmasMusic;
-  christmasMusic.volume = 0.18;
 
-  if (musicEnabled) {
-    try {
-      await christmasMusic.play();
-      updateMusicButton();
-    } catch (error) {
-      musicToggle.textContent = "♫ Tap for music";
-    }
+  christmasMusic.volume = 0.15;
+
+  try {
+
+    await christmasMusic.play();
+
+    updateMusicButton();
+
+  } catch (error) {
+
+    musicToggle.textContent = "♫ Tap for music";
+
   }
+}
+
+// Start journey
+document.getElementById("startButton").addEventListener("click", () => {
+
+  showScene("treeScene");
+
+  playChristmasMusic();
+
 });
 
-// Music on/off button.
+
+/* =========================================
+   MUSIC ON / OFF
+========================================= */
+
 musicToggle.addEventListener("click", async () => {
+
   musicEnabled = !musicEnabled;
 
   if (!musicEnabled) {
+
     christmasMusic.pause();
     specialSong.pause();
+
     updateMusicButton();
+
     return;
   }
 
@@ -65,151 +154,441 @@ musicToggle.addEventListener("click", async () => {
   }
 
   try {
+
     await currentAudio.play();
+
   } catch (error) {
-    console.log("Music could not play. Check your audio files.");
+
+    console.log("Audio could not be played.");
+
   }
 
   updateMusicButton();
+
 });
 
-function updateMusicButton() {
-  if (!musicEnabled) {
-    musicToggle.textContent = "♫ Music: Off";
-  } else if (currentAudio && !currentAudio.paused) {
-    musicToggle.textContent = "♫ Music: On";
-  } else {
-    musicToggle.textContent = "♫ Play music";
+
+/* =========================================
+   GENERATE CHRISTMAS SNOW
+========================================= */
+
+const snowContainer = document.getElementById("snow");
+
+if (snowContainer) {
+
+  for (let i = 0; i < 65; i++) {
+
+    const snowflake = document.createElement("span");
+
+    snowflake.className = "snowflake";
+
+    snowflake.style.left = Math.random() * 100 + "%";
+
+    snowflake.style.animationDuration =
+      (7 + Math.random() * 12) + "s";
+
+    snowflake.style.animationDelay =
+      (Math.random() * 10) + "s";
+
+    snowflake.style.opacity =
+      0.3 + Math.random() * 0.7;
+
+    snowflake.style.fontSize =
+      (3 + Math.random() * 6) + "px";
+
+    snowflake.textContent = "●";
+
+    snowContainer.appendChild(snowflake);
+
   }
+
 }
 
-// Open the letter under the tree.
+
+/* =========================================
+   CHRISTMAS HALL: 120 HANGING LIGHTS
+========================================= */
+
+const lightCeiling = document.getElementById("lightCeiling");
+
+if (lightCeiling) {
+
+  for (let i = 0; i < 120; i++) {
+
+    const bulb = document.createElement("span");
+
+    bulb.className = "hanging-bulb";
+
+    bulb.style.setProperty(
+      "--drop",
+      (15 + Math.random() * 120) + "px"
+    );
+
+    bulb.style.setProperty(
+      "--wire",
+      (20 + Math.random() * 100) + "px"
+    );
+
+    bulb.style.setProperty(
+      "--speed",
+      (1.2 + Math.random() * 3) + "s"
+    );
+
+    bulb.style.setProperty(
+      "--delay",
+      (Math.random() * 4) + "s"
+    );
+
+    lightCeiling.appendChild(bulb);
+
+  }
+
+}
+
+
+/* =========================================
+   LETTER UNDER CHRISTMAS TREE
+========================================= */
+
 document.getElementById("letterButton").addEventListener("click", () => {
+
   openModal("letterModal");
+
 });
 
-// Open the heart light in the living room.
+
+/* =========================================
+   RED HEART LIGHT
+========================================= */
+
 document.getElementById("heartButton").addEventListener("click", () => {
+
   openModal("heartModal");
+
 });
 
-// Open the theatre curtains and reveal the memories.
-document.getElementById("curtainButton").addEventListener("click", () => {
-  const stage = document.querySelector(".stage");
 
-  stage.classList.add("open");
+/* =========================================
+   THEATRE CURTAINS
+========================================= */
 
+const curtainButton = document.getElementById("curtainButton");
+
+const theatreStage = document.querySelector(".stage");
+
+let curtainsOpened = false;
+
+curtainButton.addEventListener("click", () => {
+
+  if (curtainsOpened) return;
+
+  curtainsOpened = true;
+
+  // Open both curtains
+  theatreStage.classList.add("open");
+
+  curtainButton.textContent = "Revealing our memories...";
+
+  curtainButton.disabled = true;
+
+  // Reveal photographs and memories
   setTimeout(() => {
+
     openModal("memoryModal");
-  }, 1800);
+
+    curtainButton.textContent = "Curtains opened ❤️";
+
+  }, 2600);
+
 });
 
-// Santa's present.
-const giftButton = document.getElementById("giftButton");
+
+/* =========================================
+   SANTA WALKING ANIMATION
+========================================= */
+
+function startSanta() {
+
+  if (santaStarted) return;
+
+  santaStarted = true;
+
+  const santaScene = document.getElementById("santaScene");
+
+  const santaMessage = document.getElementById("santaMessage");
+
+  const santaGift = document.getElementById("santaGift");
+
+  // Reset gift
+  giftButton.disabled = true;
+
+  santaMessage.textContent =
+    "Look! Santa is coming with something special...";
+
+  // Start walking
+  santa.classList.remove("arrived");
+
+  santa.classList.add("walking");
+
+  santaGift.classList.remove("gift-visible");
+
+  // Santa reaches Ro
+  santaTimer = setTimeout(() => {
+
+    santa.classList.remove("walking");
+
+    santa.classList.add("arrived");
+
+    santaGift.classList.add("gift-visible");
+
+    santaMessage.textContent =
+      "Ho Ho Ho! Merry Christmas, Ro! This is just for you! ❤️";
+
+    // Allow the gift to be opened
+    giftButton.disabled = false;
+
+  }, 7500);
+
+}
+
+
+/* =========================================
+   SANTA'S GIFT
+========================================= */
 
 function openGift() {
+
+  if (giftButton.disabled) return;
+
   openModal("giftModal");
+
 }
 
 giftButton.addEventListener("click", openGift);
 
-giftButton.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    openGift();
-  }
-});
 
-// Move between scenes using the buttons.
-document.querySelectorAll("[data-next]").forEach(button => {
-  button.addEventListener("click", () => {
-    const nextScene = button.dataset.next;
-    showScene(nextScene);
-  });
-});
+/* =========================================
+   HEADPHONES AND SPECIAL SONG
+========================================= */
 
-// Close buttons on the pop-up letters.
-document.querySelectorAll("[data-close]").forEach(button => {
-  button.addEventListener("click", () => {
-    closeModal(button.dataset.close);
-  });
-});
-
-// Close a modal by clicking outside its card.
-modals.forEach(modal => {
-  modal.addEventListener("click", event => {
-    if (event.target === modal) {
-      modal.classList.remove("show");
-    }
-  });
-});
-
-// Play the special song when the headphones are clicked.
 const headphoneButton = document.getElementById("headphoneButton");
+
 const songStatus = document.getElementById("songStatus");
 
-// Add a continue button for the final scene.
-const continueButton = document.createElement("button");
-continueButton.className = "main-button";
-continueButton.textContent = "Continue to your final message ❤️";
-continueButton.style.display = "none";
-songStatus.insertAdjacentElement("afterend", continueButton);
-
-function goToFinalMessage() {
-  closeModal("giftModal");
-  showScene("finalScene");
-}
-
-continueButton.addEventListener("click", goToFinalMessage);
+let specialSongStarted = false;
 
 headphoneButton.addEventListener("click", async () => {
+
+  // Stop background instrumental
   christmasMusic.pause();
+
   currentAudio = specialSong;
-  specialSong.volume = 0.55;
+
+  specialSong.volume = 0.65;
+
   specialSong.currentTime = 0;
 
-  if (musicEnabled) {
-    try {
-      await specialSong.play();
-      songStatus.textContent = "Now playing your special song... ❤️";
-      updateMusicButton();
-    } catch (error) {
-      songStatus.textContent =
-        "Please add your song file to the music folder and try again.";
-    }
-  } else {
-    songStatus.textContent =
-      "Music is muted. Turn it on to listen to your song.";
+  if (!musicEnabled) {
+
+    musicEnabled = true;
+
   }
 
-  continueButton.style.display = "inline-block";
+  try {
+
+    await specialSong.play();
+
+    specialSongStarted = true;
+
+    songStatus.textContent =
+      "Now playing our special song... ❤️";
+
+    headphoneButton.classList.add("playing");
+
+    updateMusicButton();
+
+  } catch (error) {
+
+    songStatus.textContent =
+      "Please check that our-song.mp3 is uploaded correctly.";
+
+  }
+
 });
 
-// When the special song finishes, show the final message.
+
+/* =========================================
+   FINAL MESSAGE
+========================================= */
+
+document.getElementById("finalButton").addEventListener("click", () => {
+
+  closeModal("giftModal");
+
+  showScene("finalScene");
+
+});
+
+
+/* When the special song finishes */
+
 specialSong.addEventListener("ended", () => {
-  goToFinalMessage();
+
+  if (specialSongStarted) {
+
+    showScene("finalScene");
+
+    songStatus.textContent = "Our song has finished. ❤️";
+
+  }
+
 });
 
-// Replay the whole Christmas experience.
+
+/* =========================================
+   NEXT SCENE BUTTONS
+========================================= */
+
+document.querySelectorAll("[data-next]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const nextScene = button.dataset.next;
+
+    showScene(nextScene);
+
+  });
+
+});
+
+
+/* =========================================
+   CLOSE MODAL BUTTONS
+========================================= */
+
+document.querySelectorAll("[data-close]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    closeModal(button.dataset.close);
+
+  });
+
+});
+
+
+/* =========================================
+   CLICK OUTSIDE MODAL TO CLOSE
+========================================= */
+
+modals.forEach(modal => {
+
+  modal.addEventListener("click", event => {
+
+    if (event.target === modal) {
+
+      modal.classList.remove("show");
+
+      modal.setAttribute("aria-hidden", "true");
+
+    }
+
+  });
+
+});
+
+
+/* =========================================
+   ESCAPE KEY CLOSES MODAL
+========================================= */
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+
+    modals.forEach(modal => {
+
+      closeModal(modal.id);
+
+    });
+
+  }
+
+});
+
+
+/* =========================================
+   REPLAY CHRISTMAS JOURNEY
+========================================= */
+
 document.getElementById("replayButton").addEventListener("click", async () => {
+
+  // Stop both songs
+  christmasMusic.pause();
+
   specialSong.pause();
-  specialSong.currentTime = 0;
 
   christmasMusic.currentTime = 0;
+
+  specialSong.currentTime = 0;
+
+  // Reset music
   currentAudio = christmasMusic;
 
+  specialSongStarted = false;
+
+  // Reset theatre
+  theatreStage.classList.remove("open");
+
+  curtainsOpened = false;
+
+  curtainButton.disabled = false;
+
+  curtainButton.textContent = "Open the curtains ✨";
+
+  // Reset Santa
+  clearTimeout(santaTimer);
+
+  santaStarted = false;
+
+  santa.classList.remove("walking", "arrived");
+
+  document.getElementById("santaGift").classList.remove("gift-visible");
+
+  giftButton.disabled = true;
+
+  document.getElementById("santaMessage").textContent =
+    "Santa is bringing something special for you...";
+
+  headphoneButton.classList.remove("playing");
+
+  // Return to opening
   showScene("opening");
 
+  // Start background music again if enabled
   if (musicEnabled) {
+
     try {
+
       await christmasMusic.play();
+
     } catch (error) {
-      updateMusicButton();
+
+      console.log("Click the music button to start playback.");
+
     }
+
   }
 
   updateMusicButton();
+
 });
 
-// Initial music button state.
+
+/* =========================================
+   INITIAL SETTINGS
+========================================= */
+
 updateMusicButton();
+
+console.log("Merry Christmas, Ro! Website loaded successfully ❤️");
