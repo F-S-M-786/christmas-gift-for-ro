@@ -1,0 +1,65 @@
+/* Load AFTER style.css */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.snowflake{position:absolute;top:-12px;color:#fff;text-shadow:0 0 6px #fff;animation:flake linear infinite}
+@keyframes flake{to{transform:translate(60px,105vh)}}
+.opening::after{content:"";position:absolute;bottom:-9vh;left:-10%;width:120%;height:22vh;border-radius:50%;background:radial-gradient(at 50% 0,#eef5ff,#7f9bbd 60%,#31486a)}
+.opening-bottom{position:absolute;bottom:18px;z-index:3;color:#10233c;font-size:.75rem}
+
+/* House */
+.house-world{position:relative;width:min(760px,96vw);height:400px;background:radial-gradient(ellipse at 50% 108%,#f4f8ff 0 24%,#9db4d0 34%,transparent 35%)}
+.house-world::before{content:"";position:absolute;right:4%;bottom:65px;width:52%;height:290px;clip-path:polygon(50% 0,100% 38%,93% 38%,93% 100%,7% 100%,7% 38%,0 38%);background:linear-gradient(#f4f8ff 0 7%,#54252a 8% 37%,#f4f8ff 37% 39%,transparent 39%),repeating-linear-gradient(#8a5840 0 15px,#6b4030 16px 18px)}
+.house-windows span{position:absolute;bottom:135px;width:11%;height:70px;background:linear-gradient(90deg,transparent 46%,#4a2b20 46% 54%,transparent 54%),linear-gradient(transparent 46%,#4a2b20 46% 54%,transparent 54%),#ffd27a;border:5px solid #3b231b;box-shadow:0 0 35px #ffbd52;animation:glow 3s infinite alternate}
+.house-windows span:first-child{right:39%}.house-windows span:last-child{right:10%}
+.house-wreath{position:absolute;right:28%;bottom:65px;width:9%;height:105px;border:4px solid #d8ac66;border-radius:40px 40px 0 0;background:#3a1d1c;color:#6fce83;font-size:34px;line-height:70px}
+@keyframes glow{to{filter:brightness(1.25)}}
+.outdoor-tree{position:absolute;left:4%;bottom:55px;width:210px;height:300px;cursor:pointer}
+.tree-shape{position:absolute;inset:18px 0 30px;background:linear-gradient(100deg,#2f8658,#14533a 55%,#082b21);clip-path:polygon(50% 0,70% 27%,61% 27%,84% 55%,70% 55%,100% 100%,0 100%,30% 55%,16% 55%,39% 27%,30% 27%)}
+.outdoor-tree .tree-trunk{left:90px;top:270px;width:30px;height:30px}
+.tree-star{position:absolute;top:-6px;width:100%;font-size:38px;color:#ffe08a;text-shadow:0 0 20px #ffd45a;z-index:2}
+.outdoor-tree .tree-decoration{width:auto;height:auto;bottom:auto;left:auto;color:#ffd76a;font-size:24px}
+.tree-decoration-one{top:100px;left:85px!important}.tree-decoration-two{top:165px;left:125px!important}.tree-decoration-three{top:220px;left:55px!important}
+.ornament{position:absolute;width:13px;height:13px;border-radius:50%;box-shadow:0 0 12px currentColor;background:currentColor;animation:twinkle 2s infinite}
+.envelope{left:28%;bottom:18px;color:#fff5e7;animation:float 2s ease-in-out infinite}
+.envelope-icon{display:block;font-size:52px}.object-label{display:block;font-size:12px;background:#080d19cc;padding:3px 10px;border-radius:9px}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* Hall */
+.living-room::before{display:none}
+.light-ceiling{position:absolute;inset:0 0 auto;height:230px;display:flex;justify-content:space-between;overflow:hidden}
+.hanging-bulb{position:relative;flex:1;height:var(--wire);border-left:1px solid #c9a36a55}
+.hanging-bulb::after{content:"";position:absolute;bottom:-8px;left:-4px;width:7px;height:10px;border-radius:50%;background:var(--c,#ffe09a);box-shadow:0 0 12px 3px var(--c,#ffc35c);animation:twinkle var(--speed) var(--delay) infinite}
+.heart-light-container{position:absolute;top:165px;width:100%;z-index:5}
+.heart-light{position:static;transform:none;animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.heart-caption{margin:0;font-size:.75rem}
+.fireplace{cursor:pointer}
+.fireplace-glow{position:absolute;inset:0;background:radial-gradient(at bottom,#ff8b2d99,transparent 70%);animation:twinkle 1s infinite}
+.fireplace-flame{width:60px;height:80px;border-radius:50% 0 50% 50%;rotate:-45deg;background:radial-gradient(at 30% 70%,#fff3a0,#ff9b25 45%,#d4351c);box-shadow:0 0 35px #ff7a20;margin-bottom:14px;animation:fireFlicker .35s infinite alternate}
+.fireplace.roar .fireplace-flame{scale:1.5}
+.hall-christmas-tree{position:absolute;bottom:0;left:40%;width:120px;height:170px;clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(circle,#ffd86b 3px,transparent 4px) 0 0/28px 31px,#14533a}
+.hall-sofa{position:absolute;right:4%;bottom:0;width:30%;height:100px;border-radius:35px 35px 8px 8px;background:linear-gradient(#9c3140 45%,#6f1d2c 46%);box-shadow:0 12px 25px #000a}
+
+/* Theatre, memories, letter */
+.stage-backdrop{height:100%;display:grid;place-items:center;font:2rem 'Cormorant Garamond',serif;color:#f5d58b}
+.memory-image{width:100%;aspect-ratio:4/5;object-fit:cover;border:8px solid #fff8ec;border-bottom-width:30px;rotate:-3deg;box-shadow:0 12px 25px #0008;transition:.3s;cursor:zoom-in}
+.memory-image:hover,.memory-image.big{rotate:0deg;scale:1.25}
+.image-missing{background:#314b5c}
+.letter-card{background:linear-gradient(145deg,#fff9ec,#ecdcb9);color:#3b2a20}
+.letter-card .eyebrow,.letter-card .signature,.letter-card .close-button{color:#8c1f32}
+.modal.show .letter-text p{animation:ink 1s both}
+.letter-text p:nth-child(2){animation-delay:.5s!important}.letter-text p:nth-child(3){animation-delay:1.3s!important}.letter-text p:nth-child(4){animation-delay:2.1s!important}.letter-text p:nth-child(n+5){animation-delay:2.9s!important}
+@keyframes ink{from{opacity:0;transform:translateY(8px)}}
+
+/* Santa */
+.santa-stage{position:relative;height:340px;display:flex;justify-content:center;align-items:end;gap:25px;border-bottom:30px solid #e8f0fb;width:min(800px,100%);margin:auto}
+.santa img{height:260px;max-width:46vw;object-fit:contain}
+.gift-box{font-size:85px;background:none;border:0;cursor:pointer}
+.santa-gift{opacity:.3;transition:.7s}.santa-gift.gift-visible{opacity:1;animation:float 1.5s infinite}
+.shake{display:inline-block;animation:shake .4s}
+@keyframes shake{25%{rotate:-18deg}75%{rotate:18deg}}
+
+.spark{position:fixed;pointer-events:none;z-index:300;color:#ffe08a;animation:spark .8s forwards}
+@keyframes spark{to{transform:translateY(35px) scale(.2);opacity:0}}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){.house-world{height:340px}.outdoor-tree{left:-3%;scale:.8;transform-origin:bottom}.hanging-bulb:nth-child(3n),.hanging-bulb:nth-child(2n){display:none}.santa img{height:190px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}#snow{display:none}}
