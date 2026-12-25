@@ -1,96 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d18">
-
   <title>Merry Christmas, Ro ❤️</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="realism.css">
 </head>
-
 <body>
 
-  <!-- ATMOSPHERIC SNOW -->
+  <!-- SNOW -->
   <div id="snow" aria-hidden="true"></div>
 
   <!-- MUSIC CONTROL -->
-  <button id="musicToggle" class="music-toggle" type="button">
-    ♫ Music: Off
-  </button>
+  <button id="musicToggle" class="music-toggle" type="button">♫ Music: Off</button>
 
   <main>
 
-    <!-- ==================================
-         SCENE 1: CHRISTMAS WELCOME
-    =================================== -->
-
+    <!-- SCENE 1: WELCOME -->
     <section id="opening" class="scene opening active">
-
       <div class="opening-overlay"></div>
-
       <div class="opening-content">
         <p class="eyebrow">A little Christmas surprise, made with love</p>
-
-        <h1>
-          Merry Christmas,<br>
-          <span>Ro ❤️</span>
-        </h1>
-
-        <p class="opening-subtitle">
-          I made a little world for you.<br>
-          Come, let me take you somewhere special.
-        </p>
-
-        <button class="main-button" id="startButton">
-          Start the journey ✨
-        </button>
-
-        <p class="small-note">
-          Best experienced with sound on and a little time to explore.
-        </p>
+        <h1>Merry Christmas,<br><span>Ro ❤️</span></h1>
+        <p class="opening-subtitle">I made a little world for you.<br>Come, let me take you somewhere special.</p>
+        <button class="main-button" id="startButton">Start the journey ✨</button>
+        <p class="small-note">Best experienced with sound on and a little time to explore.</p>
       </div>
-
       <div class="opening-bottom">
         <span>24 December · A little world made just for you</span>
       </div>
-
     </section>
 
-
-    <!-- ==================================
-         SCENE 2: OUTSIDE CHRISTMAS HOUSE
-    =================================== -->
-
+    <!-- SCENE 2: CHRISTMAS HOUSE -->
     <section id="treeScene" class="scene tree-scene">
-
       <div class="scene-overlay"></div>
-
       <div class="scene-heading">
         <p class="eyebrow">Somewhere in a little Christmas world</p>
-
         <h2>A little surprise is waiting for you...</h2>
-
         <p>Look beneath the Christmas tree.</p>
       </div>
-
       <div class="house-world">
-
         <div class="house-glow"></div>
-
         <div class="house-wreath">✦</div>
-
-        <div class="house-windows">
-          <span></span>
-          <span></span>
-        </div>
-
+        <div class="house-windows"><span></span><span></span></div>
         <div class="outdoor-tree">
           <div class="tree-star">★</div>
           <div class="tree-shape"></div>
@@ -99,502 +56,184 @@
           <div class="tree-decoration tree-decoration-two">✧</div>
           <div class="tree-decoration tree-decoration-three">✦</div>
         </div>
-
         <div class="snow-path"></div>
-
-        <button
-          id="letterButton"
-          class="envelope"
-          aria-label="Open your Christmas letter"
-        >
+        <button id="letterButton" class="envelope" aria-label="Open your Christmas letter">
           <span class="envelope-icon">✉</span>
           <span class="object-label">A letter for you</span>
         </button>
-
       </div>
-
-      <p class="hint">
-        ✧ Something is waiting under the tree. Click the letter. ✧
-      </p>
-
+      <p class="hint">✧ Something is waiting under the tree. Click the letter. ✧</p>
     </section>
 
-
-    <!-- ==================================
-         LETTER MODAL
-    =================================== -->
-
+    <!-- LETTER MODAL -->
     <div id="letterModal" class="modal" aria-hidden="true">
-
       <div class="modal-card letter-card">
-
-        <button class="close-button" data-close="letterModal" aria-label="Close">
-          ×
-        </button>
-
+        <button class="close-button" data-close="letterModal" aria-label="Close">×</button>
         <p class="eyebrow">A letter for you</p>
-
         <h2>To my favourite person ❤️</h2>
-
         <div class="letter-text">
-
           <p>Dear Ro,</p>
-
-          <p>
-            Merry Christmas! This is the third time we are celebrating
-            Christmas after our friendship began. I hope we get to
-            celebrate many, many more together.
-          </p>
-
-          <p>
-            I hope you enjoy every moment of this little surprise.
-            I wanted to make something that would remind you how
-            special you are to me.
-          </p>
-
-          <p>
-            Thank you for being there, for making ordinary days
-            feel special, and for being someone I can always count on.
-          </p>
-
-          <p>
-            I wish you happiness, peace, and all the beautiful things
-            you deserve.
-          </p>
-
-          <p class="signature">
-            With lots of love,<br>
-            Someone who is very lucky to have you ❤️
-          </p>
-
+          <p>Merry Christmas! This is the third time we are celebrating Christmas after our friendship began. I hope we get to celebrate many, many more together.</p>
+          <p>I hope you enjoy every moment of this little surprise. I wanted to make something that would remind you how special you are to me.</p>
+          <p>Thank you for being there, for making ordinary days feel special, and for being someone I can always count on.</p>
+          <p>I wish you happiness, peace, and all the beautiful things you deserve.</p>
+          <p class="signature">With lots of love,<br>Someone who is very lucky to have you ❤️</p>
         </div>
-
-        <button class="main-button" data-next="roomScene">
-          Step inside the house →
-        </button>
-
+        <button class="main-button" data-next="roomScene">Step inside the house →</button>
       </div>
     </div>
 
-
-    <!-- ==================================
-         SCENE 3: REALISTIC CHRISTMAS HALL
-    =================================== -->
-
+    <!-- SCENE 3: CHRISTMAS HALL -->
     <section id="roomScene" class="scene room-scene">
-
       <div class="hall-overlay"></div>
-
       <div class="room-content">
-
         <p class="eyebrow">A warm little place</p>
-
         <h2>A hall filled with a thousand little lights...</h2>
-
-        <p>
-          Every light has its own glow. But one shines differently.
-        </p>
-
+        <p>Every light has its own glow. But one shines differently.</p>
         <div class="living-room">
-
-          <!-- Hanging lights generated by JavaScript -->
           <div class="light-ceiling" id="lightCeiling"></div>
-
-          <!-- Main red heart-shaped light -->
           <div class="heart-light-container">
-
-            <button
-              id="heartButton"
-              class="heart-light"
-              aria-label="Discover what I love about you"
-            >
-              <span>♥</span>
-            </button>
-
+            <button id="heartButton" class="heart-light" aria-label="Discover what I love about you"><span>♥</span></button>
             <p class="heart-caption">A little heart, just for you</p>
-
           </div>
-
-          <!-- Room decoration -->
           <div class="hall-bottom">
-
             <div class="fireplace">
               <div class="fireplace-glow"></div>
               <div class="fireplace-flame"></div>
             </div>
-
             <div class="hall-christmas-tree"></div>
-
             <div class="hall-sofa"></div>
-
           </div>
-
         </div>
-
-        <p class="hint">
-          Find the glowing red heart. ❤️
-        </p>
-
+        <p class="hint">Find the glowing red heart. ❤️</p>
       </div>
-
     </section>
 
-
-    <!-- ==================================
-         HEART MODAL
-    =================================== -->
-
+    <!-- HEART MODAL -->
     <div id="heartModal" class="modal" aria-hidden="true">
-
       <div class="modal-card reasons-card">
-
-        <button class="close-button" data-close="heartModal" aria-label="Close">
-          ×
-        </button>
-
+        <button class="close-button" data-close="heartModal" aria-label="Close">×</button>
         <p class="eyebrow">A few things I adore about you</p>
-
         <h2>Do you know what you mean to me? ❤️</h2>
-
         <div class="reason-list">
-
           <p>♡ You know how to make me happy, even when I feel sad.</p>
-
           <p>♡ You make me feel safe and cared for.</p>
-
           <p>♡ You fulfil even my smallest wishes.</p>
-
           <p>♡ You remember the little things that matter to me.</p>
-
           <p>♡ You take care of me in ways that mean more than you know.</p>
-
           <p>♡ When I feel low, you motivate me and make me believe in myself.</p>
-
         </div>
-
-        <p class="closing-line">
-          I hope you never forget how much you mean to me.
-        </p>
-
-        <button class="main-button" data-next="theatreScene">
-          There is more to discover →
-        </button>
-
+        <p class="closing-line">I hope you never forget how much you mean to me.</p>
+        <button class="main-button" data-next="theatreScene">There is more to discover →</button>
       </div>
     </div>
 
-
-    <!-- ==================================
-         SCENE 4: CHRISTMAS THEATRE
-    =================================== -->
-
+    <!-- SCENE 4: THEATRE -->
     <section id="theatreScene" class="scene theatre-scene">
-
       <div class="theatre-overlay"></div>
-
       <div class="theatre-content">
-
         <p class="eyebrow">A little theatre of memories</p>
-
         <h2>Some moments stay forever.</h2>
-
         <p>Shall we take a look behind the curtains?</p>
-
         <div class="stage">
-
-          <div class="stage-backdrop">
-
-            <p>Our little memories ❤️</p>
-
-          </div>
-
+          <div class="stage-backdrop"><p>Our little memories ❤️</p></div>
           <div class="curtain curtain-left" id="leftCurtain"></div>
-
           <div class="curtain curtain-right" id="rightCurtain"></div>
-
         </div>
-
-        <button id="curtainButton" class="main-button">
-          Open the curtains ✨
-        </button>
-
+        <button id="curtainButton" class="main-button">Open the curtains ✨</button>
       </div>
-
     </section>
 
-
-    <!-- ==================================
-         MEMORIES MODAL
-    =================================== -->
-
+    <!-- MEMORIES MODAL -->
     <div id="memoryModal" class="modal" aria-hidden="true">
-
       <div class="modal-card memory-card">
-
-        <button class="close-button" data-close="memoryModal" aria-label="Close">
-          ×
-        </button>
-
+        <button class="close-button" data-close="memoryModal" aria-label="Close">×</button>
         <p class="eyebrow">Two moments I will always carry</p>
-
         <h2>The Little Moments That Meant Everything ❤️</h2>
-
-        <p class="memory-subtitle">
-          India, after 1 year and 4 months...
-          a homecoming I will always remember.
-        </p>
-
-        <!-- AIRPORT MEMORY -->
+        <p class="memory-subtitle">India, after 1 year and 4 months... a homecoming I will always remember.</p>
 
         <div class="memory-block">
-
-          <img
-            class="memory-image"
-            src="assets/images/airport.jpg"
-            alt="Our Bangalore airport memory"
-            onerror="this.classList.add('image-missing')"
-          >
-
+          <img class="memory-image" src="assets/images/airport.jpg" alt="Our Bangalore airport memory" onerror="this.classList.add('image-missing')">
           <div class="memory-description">
-
             <h3>The day I came home 🌷</h3>
-
-            <p>
-              After 1 year and 4 months away, you were waiting for me
-              at Bangalore airport with a bouquet. I knew you would
-              be there, but seeing you standing there in your white
-              shirt and jeans made the moment so special.
-            </p>
-
-            <p>
-              The way you cared for me afterwards made me thank God
-              for having someone like you in my life. It was more than
-              a welcome home. It felt like being cared for in the
-              sweetest way.
-            </p>
-
+            <p>After 1 year and 4 months away, you were waiting for me at Bangalore airport with a bouquet. I knew you would be there, but seeing you standing there in your white shirt and jeans made the moment so special.</p>
+            <p>The way you cared for me afterwards made me thank God for having someone like you in my life. It was more than a welcome home. It felt like being cared for in the sweetest way.</p>
           </div>
-
         </div>
-
-
-        <!-- STARBUCKS MEMORY -->
 
         <div class="memory-block">
-
-          <img
-            class="memory-image"
-            src="assets/images/starbucks.jpg"
-            alt="Our Starbucks surprise memory"
-            onerror="this.classList.add('image-missing')"
-          >
-
+          <img class="memory-image" src="assets/images/starbucks.jpg" alt="Our Starbucks surprise memory" onerror="this.classList.add('image-missing')">
           <div class="memory-description">
-
             <h3>The Starbucks you remembered ☕</h3>
-
-            <p>
-              At Lulu Mall, Kochi, I asked you to get me Starbucks.
-              You said later, and we went to Fort Kochi and spent
-              the day together. I completely forgot about it.
-            </p>
-
-            <p>
-              But when we returned to the room, you remembered.
-              You surprised me with it, even though I had forgotten
-              my own little wish. That small gesture touched me so
-              deeply. It made me wonder how I got so lucky to have
-              someone so thoughtful and loving.
-            </p>
-
+            <p>At Lulu Mall, Kochi, I asked you to get me Starbucks. You said later, and we went to Fort Kochi and spent the day together. I completely forgot about it.</p>
+            <p>But when we returned to the room, you remembered. You surprised me with it, even though I had forgotten my own little wish. That small gesture touched me so deeply. It made me wonder how I got so lucky to have someone so thoughtful and loving.</p>
           </div>
-
         </div>
 
-        <p class="closing-line">
-          Maybe they seemed like little things to you, but they mean
-          the world to me. I will always remember them. ❤️
-        </p>
-
-        <button class="main-button" data-next="santaScene">
-          One more surprise awaits →
-        </button>
-
+        <p class="closing-line">Maybe they seemed like little things to you, but they mean the world to me. I will always remember them. ❤️</p>
+        <button class="main-button" data-next="santaScene">One more surprise awaits →</button>
       </div>
-
     </div>
 
-
-    <!-- ==================================
-         SCENE 5: SANTA'S ARRIVAL
-    =================================== -->
-
+    <!-- SCENE 5: SANTA -->
     <section id="santaScene" class="scene santa-scene">
-
       <div class="santa-overlay"></div>
-
       <div class="santa-content">
-
         <p class="eyebrow">Listen... someone is coming!</p>
-
         <h2>A special delivery for Ro</h2>
-
         <div class="santa-stage">
-
           <div class="santa" id="santa">
-
-            <img
-              src="assets/images/santa-walking.gif"
-              alt="Santa Claus walking towards you with a present"
-            >
-
+            <img src="assets/images/santa-walking.gif" alt="Santa Claus walking towards you with a present">
           </div>
-
           <div class="santa-gift" id="santaGift">
-
             <div class="gift-glow"></div>
-
-            <button
-              id="giftButton"
-              class="gift-box"
-              aria-label="Open Santa's gift"
-              disabled
-            >
-              🎁
-            </button>
-
+            <button id="giftButton" class="gift-box" aria-label="Open Santa's gift" disabled>🎁</button>
           </div>
-
         </div>
-
-        <p id="santaMessage" class="santa-message">
-          Santa is bringing something special for you...
-        </p>
-
-        <p class="hint">
-          Santa has a surprise for you. ❤️
-        </p>
-
+        <p id="santaMessage" class="santa-message">Santa is bringing something special for you...</p>
+        <p class="hint">Santa has a surprise for you. ❤️</p>
       </div>
-
     </section>
 
-
-    <!-- ==================================
-         GIFT MODAL
-    =================================== -->
-
+    <!-- GIFT MODAL -->
     <div id="giftModal" class="modal" aria-hidden="true">
-
       <div class="modal-card gift-card">
-
-        <button class="close-button" data-close="giftModal" aria-label="Close">
-          ×
-        </button>
-
+        <button class="close-button" data-close="giftModal" aria-label="Close">×</button>
         <p class="eyebrow">A gift from Santa</p>
-
         <h2>Something to listen to... 🎧</h2>
-
-        <p>
-          Some songs become special because of the memories
-          and people we connect them with.
-        </p>
-
-        <button
-          id="headphoneButton"
-          class="headphones"
-          aria-label="Play our special song"
-        >
+        <p>Some songs become special because of the memories and people we connect them with.</p>
+        <button id="headphoneButton" class="headphones" aria-label="Play our special song">
           🎧
           <span>Put these on, Ro</span>
         </button>
-
-        <p id="songStatus" class="song-status">
-          Click the headphones when you're ready.
-        </p>
-
-        <button id="finalButton" class="main-button">
-          One last thing... ❤️
-        </button>
-
+        <p id="songStatus" class="song-status">Click the headphones when you're ready.</p>
+        <button id="finalButton" class="main-button">One last thing... ❤️</button>
       </div>
-
     </div>
 
-
-    <!-- ==================================
-         SCENE 6: FINAL MESSAGE
-    =================================== -->
-
+    <!-- SCENE 6: FINAL MESSAGE -->
     <section id="finalScene" class="scene final-scene">
-
       <div class="final-overlay"></div>
-
       <div class="final-content">
-
         <p class="eyebrow">And before you go...</p>
-
-        <h1>
-          Merry Christmas,<br>
-          <span>my dear Ro ❤️</span>
-        </h1>
-
+        <h1>Merry Christmas,<br><span>my dear Ro ❤️</span></h1>
         <div class="final-letter">
-
-          <p>
-            I don't know what the future has planned for us,
-            but I hope it brings us many more moments, memories,
-            laughter and Christmases together.
-          </p>
-
-          <p>
-            Thank you for being you. Thank you for making me happy,
-            for caring about the little things, and for making me
-            feel loved in your own beautiful ways.
-          </p>
-
-          <p>
-            Enjoy every moment. Keep smiling. Never stop being
-            the wonderful person you are.
-          </p>
-
-          <p class="signature">
-            Love you so much. ❤️
-          </p>
-
+          <p>I don't know what the future has planned for us, but I hope it brings us many more moments, memories, laughter and Christmases together.</p>
+          <p>Thank you for being you. Thank you for making me happy, for caring about the little things, and for making me feel loved in your own beautiful ways.</p>
+          <p>Enjoy every moment. Keep smiling. Never stop being the wonderful person you are.</p>
+          <p class="signature">Love you so much. ❤️</p>
         </div>
-
-        <button class="main-button" id="replayButton">
-          Experience it again ↻
-        </button>
-
+        <button class="main-button" id="replayButton">Experience it again ↻</button>
       </div>
-
     </section>
 
   </main>
 
-
-  <!-- ==================================
-       AUDIO
-  =================================== -->
-
-  <audio
-    id="christmasMusic"
-    src="assets/music/christmas-instrumental.mp3"
-    loop
-    preload="auto">
-  </audio>
-
-  <audio
-    id="specialSong"
-    src="assets/music/our-song.mp3"
-    preload="auto">
-  </audio>
-
+  <!-- AUDIO -->
+  <audio id="christmasMusic" src="assets/music/christmas-instrumental.mp3" loop preload="auto"></audio>
+  <audio id="specialSong" src="assets/music/our-song.mp3" preload="auto"></audio>
 
   <script src="script.js"></script>
-
+  <script src="extras.js"></script>
 </body>
 </html>
